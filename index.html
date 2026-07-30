@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Ganesh B — Junior Graphic Designer</title>
+<script>
+  function checkRedirect() {
+    if (window.innerWidth <= 768) {
+      window.location.href = "mobile.html";
+    }
+  }
+  checkRedirect();
+  window.addEventListener('resize', checkRedirect);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#111110;
+    --bg-soft:#171614;
+    --ink:#f4f1e9;
+    --muted:#a8a49a;
+    --gold:#cd9a4d;
+    --gold-soft:#8a6a35;
+    --line:rgba(244,241,233,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Quicksand',sans-serif;
+    overflow-x:hidden;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M15 15 L30 30 C31 31 32 30 31 29 L16 14 Z' fill='%238a6a35'/><path d='M10 10 L15 15 L17 13 L12 8 Z' fill='%23cd9a4d'/><path d='M5 5 L10 10 L12 8 L7 3 Z' fill='%23f4f1e9'/><path d='M0 0 L5 5 L7 3 Z' fill='%23cd9a4d'/></svg>") 0 0, auto;
+  }
+  a, button, .card, .to-top, .modal-close {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M15 15 L30 30 C31 31 32 30 31 29 L16 14 Z' fill='%23cd9a4d'/><path d='M10 10 L15 15 L17 13 L12 8 Z' fill='%23f4f1e9'/><path d='M5 5 L10 10 L12 8 L7 3 Z' fill='%23cd9a4d'/><path d='M0 0 L5 5 L7 3 Z' fill='%23ffffff'/></svg>") 0 0, pointer;
+  }
+  ::selection{background:var(--gold);color:#111;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:26px 48px;
+    background:linear-gradient(to bottom, rgba(17,17,16,0.9), rgba(17,17,16,0));
+    transition:background .4s ease, padding .4s ease;
+  }
+  header.scrolled{
+    background:rgba(17,17,16,0.92);
+    backdrop-filter:blur(10px);
+    padding:16px 48px;
+    border-bottom:1px solid var(--line);
+  }
+  nav.left{display:flex; gap:32px;}
+  nav.left a{
+    color:var(--ink);
+    text-decoration:none;
+    font-family:'Poppins',sans-serif;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:.2px;
+    opacity:.9;
+    position:relative;
+  }
+  nav.left a::after{
+    content:'';
+    position:absolute; left:0; bottom:-6px;
+    width:0; height:1px; background:var(--gold);
+    transition:width .3s ease;
+  }
+  nav.left a:hover::after{width:100%;}
+  .logo{
+    font-family:'Yellowtail',cursive;
+    font-size:34px;
+    color:var(--ink);
+    letter-spacing:.5px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  nav.social{display:flex; gap:20px; align-items:center;}
+  nav.social a{color:var(--ink); opacity:.85; display:flex; transition:opacity .25s ease, transform .25s ease;}
+  nav.social a:hover{opacity:1; transform:translateY(-2px); color:var(--gold);}
+  nav.social svg{width:17px; height:17px; fill:currentColor;}
+
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    text-align:left;
+    padding:140px 8vw 80px;
+    position:relative;
+    background-image: url('assets/indiximage desktop.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      linear-gradient(to right, rgba(17,17,16,0.88) 35%, rgba(17,17,16,0.2) 75%),
+      linear-gradient(to bottom, transparent 65%, rgba(17,17,16,0.95));
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:620px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .eyebrow{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+    opacity:0;
+    animation:fadeUp .8s ease forwards .1s;
+  }
+  h1.hero-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(38px, 7vw, 84px);
+    line-height:1.05;
+    margin:0 0 34px;
+    max-width:16ch;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .25s;
+  }
+  .hero-bio{
+    font-family:'Quicksand',sans-serif;
+    font-weight:500;
+    font-size:clamp(16px, 1.6vw, 20px);
+    line-height:1.75;
+    color:var(--muted);
+    max-width:760px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .4s;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(22px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:44px; left:50%;
+    transform:translateX(-50%);
+    color:var(--ink);
+    opacity:.7;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{position:relative; padding:120px 6vw;}
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 56px;
+  }
+  .section-tag{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,4vw,44px);
+    margin:0 0 16px;
+  }
+  .section-sub{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.7;
+  }
+  .reveal{opacity:0; transform:translateY(36px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+
+  /* ---------- ARTISTIC FEATURE ---------- */
+  .feature{padding:120px 0; text-align:center;}
+  .feature .section-head{margin-bottom:44px; padding:0 6vw;}
+  .feature-image{
+    position:relative;
+    max-width:1100px;
+    margin:0 auto;
+    overflow:hidden;
+  }
+  .feature-image img{
+    width:100%;
+    display:block;
+    transition:transform 1.2s cubic-bezier(.16,1,.3,1);
+  }
+  .feature-image:hover img{transform:scale(1.04);}
+  .feature-image::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(17,17,16,0.75), transparent 40%);
+  }
+  .feature-cap{
+    position:absolute; left:32px; bottom:26px; z-index:2;
+    text-align:left;
+    font-family:'Poppins',sans-serif;
+  }
+  .feature-cap .k{display:block; font-size:12px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:6px;}
+  .feature-cap .t{font-size:20px; font-weight:600;}
+
+  /* ---------- WORK GRID ---------- */
+  .work{background:var(--bg-soft); border-top:1px solid var(--line);}
+  .grid{
+    column-count:3;
+    column-gap:24px;
+    max-width:1400px;
+    margin:0 auto;
+  }
+  .card{
+    position:relative;
+    break-inside:avoid;
+    margin-bottom:24px;
+    overflow:hidden;
+    cursor:pointer;
+    display:block;
+    text-decoration:none;
+    border:1px solid var(--line);
+    border-radius:8px;
+    transition:transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  .card:hover{
+    border-color:rgba(205,154,77,0.45);
+    box-shadow:0 25px 50px -15px rgba(0,0,0,0.65);
+  }
+  .card img{
+    width:100%; height:auto; display:block;
+    transition:transform .7s cubic-bezier(.16,1,.3,1), filter .5s ease;
+    filter:grayscale(15%) brightness(.92);
+  }
+  .card:hover img{transform:scale(1.08); filter:grayscale(0%) brightness(1);}
+  .card-overlay{
+    position:absolute; inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+    background:rgba(244, 241, 233, 0.94);
+    opacity:0;
+    transition:opacity .4s cubic-bezier(.16,1,.3,1);
+  }
+  .card:hover .card-overlay{opacity:1;}
+  .card-overlay span{
+    font-family:'Poppins',sans-serif;
+    font-size:16px;
+    font-weight:700;
+    color:#111110;
+    letter-spacing:.3px;
+    line-height:1.4;
+  }
+
+  /* ---------- GALLERY MODAL ---------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(17,17,16,0.97);
+    backdrop-filter: blur(15px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s cubic-bezier(.16,1,.3,1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+  .modal.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    background: none;
+    border: none;
+    color: var(--ink);
+    font-size: 34px;
+    cursor: pointer;
+    transition: color .3s, transform .3s;
+  }
+  .modal-close:hover {
+    color: var(--gold);
+    transform: rotate(90deg);
+  }
+  .modal-content {
+    max-width: 1200px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    transform: translateY(30px);
+    transition: transform .4s cubic-bezier(.16,1,.3,1);
+    padding-right: 10px;
+  }
+  .modal.show .modal-content {
+    transform: translateY(0);
+  }
+  .modal-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .modal-sub {
+    color: var(--gold);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    display: block;
+  }
+  .modal-grid {
+    column-count: 3;
+    column-gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .modal-img-wrap {
+    position: relative;
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    display: block;
+  }
+  .modal-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .modal-img-wrap:hover img {
+    transform: scale(1.03);
+  }
+
+  /* ---------- SKILLS, EXPERIENCE, EDUCATION ---------- */
+  .resume-section {
+    border-top: 1px solid var(--line);
+    padding: 120px 6vw;
+  }
+  .resume-section:nth-of-type(even) {
+    background: var(--bg-soft);
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .skill-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px;
+    transition: transform .3s ease, border-color .3s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold-soft);
+  }
+  .skill-card h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+    margin: 0 0 16px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  .skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skill-item {
+    background: rgba(244, 241, 233, 0.06);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .timeline {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 32px;
+    border-left: 2px solid var(--line);
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg);
+  }
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .timeline-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin: 0;
+  }
+  .timeline-company {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .timeline-date {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .timeline-desc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .timeline-desc li {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+    position: relative;
+    padding-left: 18px;
+  }
+  .timeline-desc li::before {
+    content: "•";
+    color: var(--gold);
+    position: absolute;
+    left: 0;
+  }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .edu-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .edu-details h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+  .edu-school {
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .edu-meta {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .edu-grade {
+    background: var(--gold-soft);
+    color: var(--ink);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    padding:120px 6vw 60px;
+    text-align:center;
+  }
+  footer .logo{font-size:42px; display:inline-block; margin-bottom:22px;}
+  footer p{color:var(--muted); max-width:520px; margin:0 auto 34px; line-height:1.7;}
+  .mail-link{
+    font-family:'Baloo 2', sans-serif;
+    font-size:clamp(22px,4vw,34px);
+    font-weight:700;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:2px solid var(--gold);
+    padding-bottom:4px;
+  }
+  .foot-social{display:flex; justify-content:center; gap:26px; margin:46px 0 30px;}
+  .foot-social a{color:var(--ink); opacity:.8;}
+  .foot-social a:hover{color:var(--gold); opacity:1;}
+  .foot-social svg{width:19px; height:19px; fill:currentColor;}
+  .foot-note{font-size:12px; color:#6a675f; letter-spacing:.3px;}
+
+  .to-top{
+    position:fixed; right:28px; bottom:28px; z-index:90;
+    width:48px; height:48px; border-radius:50%;
+    background:rgba(244,241,233,0.08);
+    border:1px solid var(--line);
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    opacity:0; pointer-events:none;
+    transition:opacity .3s ease, background .3s ease, transform .3s ease;
+  }
+  .to-top.show{opacity:1; pointer-events:auto;}
+  .to-top:hover{background:var(--gold); color:#141310; transform:translateY(-3px);}
+
+  /* ---------- CURSOR GLOW (LIQUID AURA) ---------- */
+  .cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(205,154,77,0.18) 0%, rgba(205,154,77,0.04) 50%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    transition: background 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    mix-blend-mode: screen;
+  /* ---------- OPTION A IN-PLACE VIEW DETAILS ---------- */
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+  .back-btn:hover {
+    color: var(--ink);
+    transform: translateX(-4px);
+  }
+  .modal-full-img-wrap {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-full-img-wrap {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #modalFullImg {
+    max-width: 90% !important;
+    max-height: 55vh !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+  }
+  .back-btn, .modal-full-img-wrap img {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M15 15 L30 30 C31 31 32 30 31 29 L16 14 Z' fill='%23cd9a4d'/><path d='M10 10 L15 15 L17 13 L12 8 Z' fill='%23f4f1e9'/><path d='M5 5 L10 10 L12 8 L7 3 Z' fill='%23cd9a4d'/><path d='M0 0 L5 5 L7 3 Z' fill='%23ffffff'/></svg>") 0 0, pointer;
+  }
+
+  /* ---------- PHOTOSHOP CANVASES & EXPOSURE ---------- */
+  .cursor-coords {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1050;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--gold);
+    background: rgba(17,16,14,0.92);
+    border: 1px solid var(--line);
+    padding: 4px 8px;
+    border-radius: 4px;
+    transform: translate(25px, 20px);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+  header nav a, header nav.social a, header .logo, .card, .back-btn, footer .mail-link, .modal-close {
+    position: relative;
+  }
+  header nav a::after, header nav.social a::after, header .logo::after, .card::after, .back-btn::after, footer .mail-link::after, .modal-close::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    opacity: 0;
+    pointer-events: none;
+    background-image: 
+      linear-gradient(90deg, var(--gold) 50%, transparent 50%),
+      linear-gradient(90deg, var(--gold) 50%, transparent 50%),
+      linear-gradient(0deg, var(--gold) 50%, transparent 50%),
+      linear-gradient(0deg, var(--gold) 50%, transparent 50%);
+    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    background-size: 8px 1px, 8px 1px, 1px 8px, 1px 8px;
+    background-position: 0 0, 0 100%, 0 0, 100% 0;
+    transition: opacity 0.25s ease;
+    border-radius: 4px;
+  }
+  .card::after {
+    inset: 0px !important;
+    border-radius: 8px !important;
+  }
+  header nav a:hover::after, header nav.social a:hover::after, header .logo:hover::after, .card:hover::after, .back-btn:hover::after, footer .mail-link:hover::after, .modal-close:hover::after {
+    opacity: 1;
+    animation: ants 0.8s linear infinite;
+  }
+  @keyframes ants {
+    to {
+      background-position: 8px 0, -8px 100%, 0 -8px, 100% 8px;
+    }
+  }
+  .section-title, .hero-title, .timeline-title {
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+  }
+  .section-title:hover, .hero-title:hover, .timeline-title:hover {
+    color: var(--gold) !important;
+    text-shadow: 0 0 15px rgba(205, 154, 77, 0.4);
+  }
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-coords" id="cursorCoords">X: 0px | Y: 0px</div>
+
+<header id="siteHeader">
+  <nav class="left">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#top" class="logo">Raj Ganesh</a>
+  <nav class="social">
+    <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.9l-5.4-6.6L4.8 22H1.7l8.1-9.3L1 2h7l4.9 6.1L18.9 2Zm-1.2 18h1.9L7.4 4h-2l12.3 16Z"/></svg></a>
+    <a href="#" aria-label="Behance"><svg viewBox="0 0 24 24"><path d="M7.8 10.7c1 0 1.6-.6 1.6-1.4 0-.9-.6-1.4-1.6-1.4H4.9v2.8h2.9ZM4.9 12.3v3.1h3.2c1.1 0 1.9-.6 1.9-1.6s-.8-1.5-1.9-1.5H4.9ZM3 6.5h5c2.2 0 3.6 1.2 3.6 3 0 1.2-.6 2-1.6 2.4 1.3.4 2.1 1.4 2.1 2.8 0 2.1-1.6 3.3-4 3.3H3V6.5Zm12.6 2.6h5.3v1.2h-5.3V9.1Zm2.6 2.1c1.9 0 3.2 1.2 3.4 3.3h-5.1c.1 1.1.9 1.8 2 1.8.8 0 1.4-.3 1.8-.9l1.3.8c-.7 1.1-1.8 1.7-3.2 1.7-2.3 0-3.9-1.6-3.9-3.9 0-2.2 1.6-3.8 3.7-3.8Zm-1.7 2.7h3.4c-.1-.9-.8-1.5-1.7-1.5-.9 0-1.6.6-1.7 1.5Z"/></svg></a>
+    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.6H3.7V20h3.2V8.6ZM5.3 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.5 20h-3.2v-5.9c0-1.4-.5-2.4-1.8-2.4-1 0-1.5.7-1.8 1.3-.1.2-.1.5-.1.9V20H10.4s.1-10.3 0-11.4h3.2v1.6c.4-.7 1.2-1.7 3-1.7 2.2 0 3.9 1.5 3.9 4.6V20Z"/></svg></a>
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm0 5.6a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Zm4.3-5.7a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0ZM20 8c-.1-1-.3-1.8-.7-2.4-.4-.7-.9-1.2-1.6-1.6-.6-.4-1.4-.6-2.4-.7C14.3 3.2 14 3.2 12 3.2s-2.3 0-3.3.1c-1 .1-1.8.3-2.4.7-.7.4-1.2.9-1.6 1.6-.4.6-.6 1.4-.7 2.4C4 9 4 9.3 4 12s0 2.3.1 3.3c.1 1 .3 1.8.7 2.4.4.7.9 1.2 1.6 1.6.6.4 1.4.6 2.4.7 1 .1 1.3.1 3.3.1s2.3 0 3.3-.1c1-.1 1.8-.3 2.4-.7.7-.4 1.2-.9 1.6-1.6.4-.6.6-1.4.7-2.4.1-1 .1-1.3.1-3.3s0-2.3-.1-3.3ZM18.8 15.2c-.1.8-.2 1.3-.4 1.6-.2.4-.5.7-.9.9-.3.2-.8.4-1.6.4-.9.1-1.2.1-3.2.1s-2.3 0-3.2-.1c-.8-.1-1.3-.2-1.6-.4-.4-.2-.7-.5-.9-.9-.2-.3-.4-.8-.4-1.6-.1-.9-.1-1.2-.1-3.2s0-2.3.1-3.2c.1-.8.2-1.3.4-1.6.2-.4.5-.7.9-.9.3-.2.8-.4 1.6-.4.9-.1 1.2-.1 3.2-.1s2.3 0 3.2.1c.8.1 1.3.2 1.6.4.4.2.7.5.9.9.2.3.4.8.4 1.6.1.9.1 1.2.1 3.2s0 2.3-.1 3.2Z"/></svg></a>
+    <a href="mailto:iamrajganesh7@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.5 2.3V17h15V7.3l-7.1 5.4a1 1 0 0 1-1.2 0L4.5 7.3Zm.9-.8 6.6 5 6.6-5H5.4Z"/></svg></a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">Tamilnadu, India</span>
+      <h1 class="hero-title">Hi, I'm Raj Ganesh B !</h1>
+      <p class="hero-bio">Emerging Graphic Designer with real-world project experience in poster campaigns and social media graphics. Skilled in Adobe Photoshop and Lightroom, specializing in photo retouching and visual storytelling. Eager to contribute creative solutions to a design team, build a professional portfolio, and grow under expert mentorship.</p>
+    </div>
+    <div class="scroll-cue">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8l8 8 8-8"/></svg>
+    </div>
+  </section>
+
+
+  <!-- ARTISTIC FEATURE PIECE -->
+  <section class="feature">
+    <div class="section-head reveal">
+      <span class="section-tag">Key Project Highlight</span>
+      <h2 class="section-title">College Symposium Design</h2>
+    </div>
+    <div class="feature-image reveal">
+      <img src="assets/college_fest.jpg" alt="Symposium event banners and poster showcase">
+      <div class="feature-cap">
+        <span class="k">Symposium Campaign</span>
+        <span class="t">Poster &amp; Digital Banners</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK GRID -->
+  <section class="work" id="work">
+    <div class="section-head reveal">
+      <span class="section-tag">Selected Works</span>
+      <h2 class="section-title">All Categories</h2>
+      <p class="section-sub">A curated view of project folders, marketing campaigns, and edits.</p>
+    </div>
+    <div class="grid">
+      <a class="card reveal" href="#" data-category="banners"><img src="assets/Banners/BANNER V1.png" alt="Banners Portfolio Section"><div class="card-overlay"><span>Banners</span></div></a>
+      <a class="card reveal" href="#" data-category="college_fest"><img src="assets/College Fest/Technokratz Banner final.png" alt="College Fest Portfolio Section"><div class="card-overlay"><span>College Fest</span></div></a>
+      <a class="card reveal" href="#" data-category="creyo_assignment"><img src="assets/Creyo Assignment/Raj Ganesh - Agroecology.png" alt="Creyo Assignment Portfolio Section"><div class="card-overlay"><span>Creyo Assignment</span></div></a>
+      <a class="card reveal" href="#" data-category="retouches_and_colour_gradings"><img src="assets/Retouches and Colour Gradings/Retouch of mine poster colour verse.png" alt="Retouches &amp; Colour Gradings Portfolio Section"><div class="card-overlay"><span>Retouches &amp; Colour Gradings</span></div></a>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section class="resume-section" id="skills">
+    <div class="section-head reveal">
+      <span class="section-tag">Expertise</span>
+      <h2 class="section-title">Technical &amp; Creative Skills</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <h3>Design Tools</h3>
+        <div class="skill-list">
+          <span class="skill-item">Adobe Photoshop</span>
+          <span class="skill-item">Adobe Lightroom</span>
+          <span class="skill-item">Adobe Illustrator</span>
+          <span class="skill-item">Figma (Basic)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Creative Specialties</h3>
+        <div class="skill-list">
+          <span class="skill-item">Poster Design</span>
+          <span class="skill-item">Branding</span>
+          <span class="skill-item">Typography</span>
+          <span class="skill-item">Color Theory</span>
+          <span class="skill-item">Photo Retouching</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Soft Skills</h3>
+        <div class="skill-list">
+          <span class="skill-item">Visual Storytelling</span>
+          <span class="skill-item">Team Collaboration</span>
+          <span class="skill-item">Deadline Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section class="resume-section" id="experience">
+    <div class="section-head reveal">
+      <span class="section-tag">Professional History</span>
+      <h2 class="section-title">Work Experience</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <h3 class="timeline-title">Freelance Graphic Designer</h3>
+            <span class="timeline-company">College Symposium Campaign</span>
+          </div>
+          <span class="timeline-date">Feb 2025 - Mar 2025</span>
+        </div>
+        <ul class="timeline-desc">
+          <li>Led the design and execution of the official poster campaign for the "Poster Designing" event during the annual college symposium.</li>
+          <li>Designed the official promotional poster, event banners, digital invites, and social media assets for a college-level symposium.</li>
+          <li>Applied cinematic themes and dramatic layout techniques to visually captivate the audience.</li>
+          <li>Delivered print-ready files that were used across campus and social content aligned with the event's creative direction.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <h3 class="timeline-title">Freelance Designer</h3>
+            <span class="timeline-company">Photo Retouching &amp; Manipulation</span>
+          </div>
+          <span class="timeline-date">2024 - Present</span>
+        </div>
+        <ul class="timeline-desc">
+          <li>Perform detailed photo retouching and creative manipulation work for clients, enhancing visual appeal for social media posts.</li>
+          <li>Collaborate with individuals and small businesses to deliver high-quality, brand-aligned content tailored for platforms like Instagram and Facebook.</li>
+          <li>Delivered content optimized for digital marketing goals, improving client engagement.</li>
+          <li>Adapted designs based on iterative client feedback to meet evolving campaign requirements.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+  <section class="resume-section" id="education">
+    <div class="section-head reveal">
+      <span class="section-tag">Academic Background</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-details">
+          <h3>BE in Computer Science &amp; Engineering</h3>
+          <div class="edu-school">Jayalakshmi Institute of Technology</div>
+          <div class="edu-meta">Dharmapuri, Tamilnadu · Graduated 2025</div>
+        </div>
+        <div class="edu-grade">CGPA: 8.11</div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <span class="logo">Raj Ganesh</span>
+    <p>Junior Graphic Designer based in Tamilnadu, India. Looking to contribute creative solutions to a design team and grow under expert mentorship.</p>
+    <div style="margin-bottom: 22px;">
+      <a class="mail-link" href="mailto:iamrajganesh7@gmail.com">iamrajganesh7@gmail.com</a>
+      <div style="margin-top: 10px; font-size: 18px; color: var(--muted); font-weight: 500;">Phone: +91 63792 25724</div>
+    </div>
+    <div class="foot-social">
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.9l-5.4-6.6L4.8 22H1.7l8.1-9.3L1 2h7l4.9 6.1L18.9 2Zm-1.2 18h1.9L7.4 4h-2l12.3 16Z"/></svg></a>
+      <a href="#" aria-label="Behance"><svg viewBox="0 0 24 24"><path d="M7.8 10.7c1 0 1.6-.6 1.6-1.4 0-.9-.6-1.4-1.6-1.4H4.9v2.8h2.9ZM4.9 12.3v3.1h3.2c1.1 0 1.9-.6 1.9-1.6s-.8-1.5-1.9-1.5H4.9ZM3 6.5h5c2.2 0 3.6 1.2 3.6 3 0 1.2-.6 2-1.6 2.4 1.3.4 2.1 1.4 2.1 2.8 0 2.1-1.6 3.3-4 3.3H3V6.5Zm12.6 2.6h5.3v1.2h-5.3V9.1Zm2.6 2.1c1.9 0 3.2 1.2 3.4 3.3h-5.1c.1 1.1.9 1.8 2 1.8.8 0 1.4-.3 1.8-.9l1.3.8c-.7 1.1-1.8 1.7-3.2 1.7-2.3 0-3.9-1.6-3.9-3.9 0-2.2 1.6-3.8 3.7-3.8Zm-1.7 2.7h3.4c-.1-.9-.8-1.5-1.7-1.5-.9 0-1.6.6-1.7 1.5Z"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.6H3.7V20h3.2V8.6ZM5.3 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.5 20h-3.2v-5.9c0-1.4-.5-2.4-1.8-2.4-1 0-1.5.7-1.8 1.3-.1.2-.1.5-.1.9V20H10.4s.1-10.3 0-11.4h3.2v1.6c.4-.7 1.2-1.7 3-1.7 2.2 0 3.9 1.5 3.9 4.6V20Z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm0 5.6a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Zm4.3-5.7a.8.8 0 1 1-1.6 0 .8.8 0 0 1 1.6 0ZM20 8c-.1-1-.3-1.8-.7-2.4-.4-.7-.9-1.2-1.6-1.6-.6-.4-1.4-.6-2.4-.7C14.3 3.2 14 3.2 12 3.2s-2.3 0-3.3.1c-1 .1-1.8.3-2.4.7-.7.4-1.2.9-1.6 1.6-.4.6-.6 1.4-.7 2.4C4 9 4 9.3 4 12s0 2.3.1 3.3c.1 1 .3 1.8.7 2.4.4.7.9 1.2 1.6 1.6.6.4 1.4.6 2.4.7 1 .1 1.3.1 3.3.1s2.3 0 3.3-.1c1-.1 1.8-.3 2.4-.7.7-.4 1.2-.9 1.6-1.6.4-.6.6-1.4.7-2.4.1-1 .1-1.3.1-3.3s0-2.3-.1-3.3ZM18.8 15.2c-.1.8-.2 1.3-.4 1.6-.2.4-.5.7-.9.9-.3.2-.8.4-1.6.4-.9.1-1.2.1-3.2.1s-2.3 0-3.2-.1c-.8-.1-1.3-.2-1.6-.4-.4-.2-.7-.5-.9-.9-.2-.3-.4-.8-.4-1.6-.1-.9-.1-1.2-.1-3.2s0-2.3-.1-3.2c.1-.8.2-1.3.4-1.6.2-.4.5-.7.9-.9.3-.2.8-.4 1.6-.4.9-.1 1.2-.1 3.2-.1s2.3 0 3.2.1c.8.1(1.3.2 1.6.4.4.2.7.5.9.9.2.3.4.8.4 1.6.1.9.1 1.2.1 3.2s0 2.3-.1 3.2Z"/></svg></a>
+    </div>
+    <p class="foot-note">© 2026 Raj Ganesh B. All work shown remains property of its respective owners.</p>
+  </footer>
+
+  <!-- GALLERY DETAIL MODAL -->
+  <div class="modal" id="galleryModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeModal" aria-label="Close Gallery">&times;</button>
+    <div class="modal-content">
+      <!-- GRID VIEW -->
+      <div id="modalGridView">
+        <h2 class="modal-title" id="modalTitle">Gallery</h2>
+        <span class="modal-sub" id="modalSub">Selected Works</span>
+        <div class="modal-grid" id="modalGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+      <!-- FULL IMAGE VIEW -->
+      <div id="modalFullView" style="display:none;">
+        <button id="backToGrid" class="back-btn" style="background:none; border:none; color:#cd9a4d; font-family:'Poppins',sans-serif; font-size:15px; font-weight:600; cursor:pointer; padding:8px 0; margin-bottom:24px; display:inline-flex; align-items:center; gap:8px;">← Back to Gallery</button>
+        <div class="modal-full-img-wrap">
+          <img id="modalFullImg" src="" alt="Full Screen Work">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="to-top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</div>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 600);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Gallery Modal Implementation
+  const modal = document.getElementById('galleryModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSub = document.getElementById('modalSub');
+  const modalGrid = document.getElementById('modalGrid');
+  const closeModal = document.getElementById('closeModal');
+
+    const galleryData = {
+    banners: {
+      title: "Banners",
+      sub: "Selected Banners Works",
+      images: ['assets/Banners/BANNER V1.png', 'assets/Banners/BANNER V2.png']
+    },
+    college_fest: {
+      title: "College Fest",
+      sub: "Selected College Fest Works",
+      images: ['assets/College Fest/AD_s Marketing.png', 'assets/College Fest/Connection Game.png', 'assets/College Fest/Paper Presentation.png', 'assets/College Fest/Poster Designing.png', 'assets/College Fest/Project Expo.png', 'assets/College Fest/Quiz.png', 'assets/College Fest/Seminar Hall banner.png', 'assets/College Fest/Short Flim.png', 'assets/College Fest/Technokratz 1.png', 'assets/College Fest/Technokratz Banner final.png', 'assets/College Fest/code debugging.png']
+    },
+    creyo_assignment: {
+      title: "Creyo Assignment",
+      sub: "Selected Creyo Assignment Works",
+      images: ['assets/Creyo Assignment/Raj Ganesh - Agroecology.png', 'assets/Creyo Assignment/Raj Ganesh - Natural Dye.png']
+    },
+    retouches_and_colour_gradings: {
+      title: "Retouches and Colour Gradings",
+      sub: "Selected Retouches and Colour Gradings Works",
+      images: ['assets/Retouches and Colour Gradings/Red DP Insta 1.jpg', 'assets/Retouches and Colour Gradings/Retouch of mine poster colour verse.png', 'assets/Retouches and Colour Gradings/Sivaraman edits 1.jpg', 'assets/Retouches and Colour Gradings/Sivaraman edits 3.jpg', 'assets/Retouches and Colour Gradings/gokul cc endgame 1.png', 'assets/Retouches and Colour Gradings/gokul cc endgame 2.png']
+    }
+  };
+
+  // Views elements
+  const modalGridView = document.getElementById('modalGridView');
+  const modalFullView = document.getElementById('modalFullView');
+  const modalFullImg = document.getElementById('modalFullImg');
+  const backToGridBtn = document.getElementById('backToGrid');
+
+  document.querySelectorAll('a.card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const category = card.getAttribute('data-category');
+      if (galleryData[category]) {
+        const data = galleryData[category];
+        modalTitle.textContent = data.title;
+        modalSub.textContent = data.sub;
+        modalGrid.innerHTML = data.images.map(img => `
+          <div class="modal-img-wrap">
+            <img src="${img}" alt="${data.title} Work Detail">
+          </div>
+        `).join('');
+        
+        // Reset to Grid View when opened
+        modalGridView.style.display = 'block';
+        modalFullView.style.display = 'none';
+        
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  closeModal.addEventListener('click', () => {
+    modal.classList.remove('show');
+    document.body.style.overflow = 'auto';
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+  // Toggle to Full Image View In-Place
+  modalGrid.addEventListener('click', (e) => {
+    const clickedImg = e.target.closest('img');
+    if (clickedImg) {
+      modalFullImg.src = clickedImg.src;
+      modalFullImg.style.maxWidth = '90%';
+      modalFullImg.style.maxHeight = '50vh';
+      modalFullImg.style.width = 'auto';
+      modalFullImg.style.height = 'auto';
+      modalFullImg.style.display = 'block';
+      modalFullImg.style.margin = '0 auto';
+      modalFullImg.style.objectFit = 'contain';
+      modalGridView.style.display = 'none';
+      modalFullView.style.display = 'block';
+      document.querySelector('.modal-content').scrollTop = 0;
+    }
+  });
+
+  // Toggle back to Grid View
+  backToGridBtn.addEventListener('click', () => {
+    modalFullView.style.display = 'none';
+    modalGridView.style.display = 'block';
+  });
+
+  // Cursor Glow Inertia Tracking
+  const glow = document.getElementById('cursorGlow');
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let glowX = mouseX;
+  let glowY = mouseY;
+
+  const coords = document.getElementById('cursorCoords');
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    coords.textContent = `X: ${mouseX}px | Y: ${mouseY}px | Z: 100%`;
+    coords.style.left = `${mouseX}px`;
+    coords.style.top = `${mouseY}px`;
+  });
+
+  function animateGlow() {
+    glowX += (mouseX - glowX) * 0.07;
+    glowY += (mouseY - glowY) * 0.07;
+    glow.style.left = `${glowX}px`;
+    glow.style.top = `${glowY}px`;
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+
+  // Highlight cursor glow on hover of interactive targets
+  document.querySelectorAll('a, button, .card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      glow.style.background = 'radial-gradient(circle, rgba(205,154,77,0.3) 0%, rgba(205,154,77,0.08) 50%, transparent 70%)';
+      glow.style.transform = 'translate(-50%, -50%) scale(1.35)';
+    });
+    el.addEventListener('mouseleave', () => {
+      glow.style.background = 'radial-gradient(circle, rgba(205,154,77,0.18) 0%, rgba(205,154,77,0.04) 50%, transparent 70%)';
+      glow.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  });
+
+  // 3D Parallax Tilt effect on cards
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const xc = rect.width / 2;
+      const yc = rect.height / 2;
+      const rotateX = -(y - yc) / yc * 12;
+      const rotateY = (x - xc) / xc * 12;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.025)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+  });
+</script>
+
+</body>
+</html>
